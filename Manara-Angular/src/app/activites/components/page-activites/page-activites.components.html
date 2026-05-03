@@ -1,0 +1,196 @@
+<section class="container py-4 py-xl-5">
+  <div class="row mb-4">
+    <div class="col-md-8 col-xl-6 text-center mx-auto">
+      <h2 class="fw-bold mb-3" style="color:#1B3A5C;">Activités Manara</h2>
+      <p class="text-muted mb-0">
+        Consultez les activités accessibles à tous. Si vous êtes administrateur, vous pouvez aussi créer, modifier et supprimer vos activités via l API REST.
+      </p>
+    </div>
+  </div>
+
+  @if (message) {
+    <div class="alert alert-success">{{ message }}</div>
+  }
+
+  @if (erreur) {
+    <div class="alert alert-danger d-flex flex-wrap justify-content-between align-items-center gap-2">
+      <span>{{ erreur }}</span>
+      <button type="button" class="btn btn-sm btn-outline-danger" (click)="reessayerChargements()" [disabled]="isPublicLoading || isAdminLoading || isAnimateursLoading">Réessayer</button>
+    </div>
+  }
+
+  @if (isAdmin) {
+    <div class="card border-0 shadow-sm mb-4">
+      <div class="card-header text-white" style="background-color:#1B3A5C;">
+        @if (modeEditionId) {
+          Modifier une activité
+        } @else {
+          Créer une activité
+        }
+      </div>
+      <div class="card-body">
+        @if (isAnimateursLoading && !hasLoadedAnimateurs) {
+          <div class="skeleton-line w-75 mb-2"></div>
+          <div class="skeleton-line w-50 mb-3"></div>
+        }
+
+        <form (ngSubmit)="soumettreFormulaire()" novalidate>
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label" for="activite-titre">Titre</label>
+              <input id="activite-titre" class="form-control" type="text" [(ngModel)]="formData.titre" name="titre" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label" for="activite-lieu">Lieu</label>
+              <input id="activite-lieu" class="form-control" type="text" [(ngModel)]="formData.lieu" name="lieu" required>
+            </div>
+            <div class="col-12">
+              <label class="form-label" for="activite-description">Description</label>
+              <textarea id="activite-description" class="form-control" rows="3" [(ngModel)]="formData.description" name="description" required></textarea>
+            </div>
+            <div class="col-md-3">
+              <label class="form-label" for="activite-date-debut">Date début</label>
+              <input id="activite-date-debut" class="form-control" type="datetime-local" [(ngModel)]="formData.dateDebut" name="dateDebut" required>
+            </div>
+            <div class="col-md-3">
+              <label class="form-label" for="activite-date-fin">Date fin</label>
+              <input id="activite-date-fin" class="form-control" type="datetime-local" [(ngModel)]="formData.dateFin" name="dateFin" required>
+            </div>
+            <div class="col-md-2">
+              <label class="form-label" for="activite-frais">Frais</label>
+              <input id="activite-frais" class="form-control" type="number" min="0" step="0.01" [(ngModel)]="formData.frais" name="frais" required>
+            </div>
+            <div class="col-md-2">
+              <label class="form-label" for="activite-places-max">Places max</label>
+              <input id="activite-places-max" class="form-control" type="number" min="1" [(ngModel)]="formData.placesMax" name="placesMax" required>
+            </div>
+            <div class="col-md-2">
+              <label class="form-label" for="activite-animateur">Animateur</label>
+              <select
+                id="activite-animateur"
+                class="form-select"
+                name="animateurUtilisateurId"
+                [(ngModel)]="formData.animateurUtilisateurId"
+                [disabled]="isAnimateursLoading || animateurs.length === 0"
+                required
+              >
+                <option [ngValue]="null">
+                  @if (isAnimateursLoading) {
+                    Chargement des animateurs...
+                  } @else {
+                    Sélectionner un animateur
+                  }
+                </option>
+                @for (animateur of animateurs; track animateur.utilisateurId) {
+                  <option [ngValue]="animateur.utilisateurId">{{ animateur.prenom }} {{ animateur.nom }}</option>
+                }
+              </select>
+            </div>
+          </div>
+
+          <div class="d-flex gap-2 mt-4">
+            <button type="submit" class="btn text-white" style="background-color:#1B3A5C;" [disabled]="isMutating">
+              @if (modeEditionId) {
+                Enregistrer la modification
+              } @else {
+                Créer l activité
+              }
+            </button>
+            <button type="button" class="btn btn-outline-secondary" (click)="reinitialiserFormulaire()" [disabled]="isMutating">Réinitialiser</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="card border-0 shadow-sm mb-4">
+      <div class="card-header text-white" style="background-color:#1B3A5C;">Mes activités administrateur</div>
+      <div class="card-body p-0">
+        @if (isAdminLoading && !hasLoadedAdmin) {
+          <div class="p-3">
+            <div class="skeleton-line w-100 mb-2"></div>
+            <div class="skeleton-line w-100 mb-2"></div>
+            <div class="skeleton-line w-75 mb-0"></div>
+          </div>
+        } @else if (activitesAdmin.length === 0) {
+          <p class="m-3 mb-0">Aucune activité créée pour le moment.</p>
+        } @else {
+          @if (isAdminLoading) {
+            <div class="px-3 pt-2 text-muted small">Mise à jour de la liste en cours...</div>
+          }
+          <div class="table-responsive">
+            <table class="table table-striped mb-0">
+              <thead>
+              <tr>
+                <th>Titre</th>
+                <th>Lieu</th>
+                <th>Animateur</th>
+                <th>Début</th>
+                <th>Fin</th>
+                <th class="text-end">Actions</th>
+              </tr>
+              </thead>
+              <tbody>
+              @for (activite of activitesAdmin; track activite.id) {
+                <tr>
+                  <td>{{ activite.titre }}</td>
+                  <td>{{ activite.lieu }}</td>
+                  <td>{{ libelleAnimateur(activite) }}</td>
+                  <td>{{ activite.dateDebut | date : 'short' }}</td>
+                  <td>{{ activite.dateFin | date : 'short' }}</td>
+                  <td class="text-end">
+                    <button class="btn btn-sm btn-outline-primary me-2" (click)="editerActivite(activite)" [disabled]="isMutating">Modifier</button>
+                    <button class="btn btn-sm btn-outline-danger" (click)="supprimerActivite(activite.id)" [disabled]="isMutating">Supprimer</button>
+                  </td>
+                </tr>
+              }
+              </tbody>
+            </table>
+          </div>
+        }
+      </div>
+    </div>
+  }
+
+  <div class="row gy-4 row-cols-1 row-cols-md-2">
+    @if (isPublicLoading && !hasLoadedPublic) {
+      @for (placeholder of [1,2,3,4]; track placeholder) {
+        <div class="col">
+          <article class="h-100 p-4 card-activite">
+            <div class="skeleton-title mb-3"></div>
+            <div class="skeleton-line w-100 mb-2"></div>
+            <div class="skeleton-line w-75 mb-3"></div>
+            <div class="skeleton-line w-50 mb-2"></div>
+            <div class="skeleton-line w-50 mb-2"></div>
+            <div class="skeleton-line w-25 mb-0"></div>
+          </article>
+        </div>
+      }
+    } @else if (activites.length === 0) {
+      <div class="col-12">
+        <div class="alert alert-info">Aucune activité disponible pour le moment.</div>
+      </div>
+    } @else {
+      @if (isPublicLoading) {
+        <div class="col-12">
+          <div class="text-muted small">Mise à jour des activités en cours...</div>
+        </div>
+      }
+      @for (activite of activites; track activite.id) {
+        <div class="col">
+          <article class="h-100 p-4 card-activite">
+            <h4 class="fw-bold mb-2" style="color:#1B3A5C;">{{ activite.titre }}</h4>
+            <p class="text-muted mb-3">{{ activite.description }}</p>
+            <div class="small text-muted">
+              <div><strong>Animateur:</strong> {{ libelleAnimateur(activite) }}</div>
+              <div><strong>Lieu:</strong> {{ activite.lieu }}</div>
+              <div><strong>Début:</strong> {{ activite.dateDebut | date : 'fullDate' }} {{ activite.dateDebut | date : 'shortTime' }}</div>
+              <div><strong>Fin:</strong> {{ activite.dateFin | date : 'fullDate' }} {{ activite.dateFin | date : 'shortTime' }}</div>
+              <div><strong>Frais:</strong> {{ activite.frais | number : '1.2-2' }} $</div>
+              <div><strong>Places:</strong> {{ activite.placesOccupees ?? 0 }} / {{ activite.placesMax }}</div>
+            </div>
+          </article>
+        </div>
+      }
+    }
+  </div>
+</section>

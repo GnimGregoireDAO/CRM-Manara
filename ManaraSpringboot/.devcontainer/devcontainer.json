@@ -1,0 +1,23 @@
+{
+  "name": "Spring Boot Dev",
+  "dockerComposeFile": "docker-compose.yml",
+  "service": "dev",
+  "workspaceFolder": "/workspace",
+
+  "customizations": {
+    "jetbrains": {
+      "settings": {
+        "com.intellij:app:HttpConfigurable.use_proxy_pac": true
+      },
+      "intellij": {
+        "plugins": [
+          "com.intellij.spring",
+          "org.jetbrains.plugins.gradle"
+        ]
+      }
+    }
+  },
+
+  "forwardPorts": [8787, 3306],
+  "remoteUser": "dev"
+}

@@ -1,0 +1,36 @@
+.card-activite {
+  background: #f3f1ed;
+  border-radius: 12px;
+  border: 1px solid #e5e2dc;
+  box-shadow: 0 2px 12px rgba(27, 58, 92, 0.08);
+}
+
+.card-activite strong {
+  color: #1b3a5c;
+}
+
+.skeleton-title,
+.skeleton-line {
+  border-radius: 6px;
+  background: linear-gradient(90deg, #ece9e3 25%, #f7f5f2 37%, #ece9e3 63%);
+  background-size: 400% 100%;
+  animation: skeleton-shimmer 1.2s ease-in-out infinite;
+}
+
+.skeleton-title {
+  height: 24px;
+  width: 60%;
+}
+
+.skeleton-line {
+  height: 14px;
+}
+
+@keyframes skeleton-shimmer {
+  0% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0 50%;
+  }
+}

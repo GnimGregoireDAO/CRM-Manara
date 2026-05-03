@@ -1,0 +1,116 @@
+
+<div style="background-color: #FAFAF8; padding-top:5px; padding-bottom:5px;">
+    <main class="container my-5">
+        <div class="row justify-content-center">
+                <div class="col-md-9">
+                    <div class="card shadow-sm">
+                        <div class="card-body p-4">
+                            <h2 class="h4 mb-3 text-center" style="color: #1B3A5C;">
+                                Vos activités
+                            </h2>
+
+                            <div class="list-group gap-3">
+                                @for(activite of (activites | async); track $index) {
+<a
+                                   class="list-group-item list-group-item-action p-3 shadow-sm border-0 position-relative"
+                                   style="border-left: 5px solid #F5C518 solid; background-color: #f8f9fa; border-radius: 6px;">
+                                    <div class="d-flex w-100 justify-content-between">
+                                        <h5 class="mb-1 fw-bold" style="color: #1B3A5C;">{{activite.titre}}</h5>
+
+                                        <h5 class="bi bi-gear mb-1" style="color: #1B3A5C;"></h5>
+                                    </div>
+                                    <p class="mb-1 text-muted small">{{activite.description}}</p>
+                                    <div class="d-flex w-100 justify-content-between">
+                                        <small class="text-secondary">
+                                            <i class="bi bi-clock"></i>
+                                            <span>{{activite.dateDebut | date:'yyyy/MM/dd HH:mm'}}</span>
+                                            &rarr;
+                                            <span>{{activite.dateFin | date:'yyyy/MM/dd HH:mm'}}</span>
+                                        </small>
+                                        <small class="text-secondary">
+                                            <span>{{activite.frais | currency:'CAD'}}</span>
+                                        </small>
+                                    </div>
+                                </a>
+                                }
+                                
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    @if(message) {
+                        <div class="alert alert-success text-center">
+                            {{message}}
+                        </div>
+                    }
+                    
+                    <div class="card shadow-sm">
+                        <div class="card-body p-4">
+                            <h2 class="h4 mb-3 text-center" style="color: #1B3A5C;">
+                                Actions
+                            </h2>
+                            <a routerLink="/gestion/activite/creation" routerLinkActive="active"
+                                ariaCurrentWhenActive="page"
+                               class="btn w-100 fw-semibold"
+                               style="background-color: #F5C518; color: #1B3A5C;">
+                                Nouvelle activité
+                            </a>
+                        </div>
+                    </div>
+                </div>
+        </div>
+    </main>
+</div>
+<footer class="pt-5 pb-3" style="background-color: #1B3A5C;">
+    <div class="container-fluid px-5">
+        <div class="row g-4">
+            <div class="col-lg-4">
+                <div class="d-flex align-items-center mb-3">
+                    <img th:src="@{/images/logoManara.jpg}" alt="Manara" width="50" class="me-2 rounded">
+                    <h5 class="text-white fw-bold mb-0">Association Manara</h5>
+                </div>
+                <p class="text-white-50">
+                    Accompagner les familles et les jeunes à travers des activités éducatives,
+                    culturelles et sportives pour bâtir une communauté forte.
+                </p>
+                <div class="d-flex gap-3">
+                    <a href="#" class="text-white-50 fs-5"><i class="bi bi-facebook"></i></a>
+                    <a href="#" class="text-white-50 fs-5"><i class="bi bi-instagram"></i></a>
+                    <a href="#" class="text-white-50 fs-5"><i class="bi bi-envelope"></i></a>
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-4">
+                <h6 class="fw-bold mb-3" style="color: #F5C518;">Navigation</h6>
+                <ul class="list-unstyled">
+                    <li class="mb-2"><a th:href="@{/}" class="text-white-50 text-decoration-none"><i class="bi bi-chevron-right me-1"></i>Accueil</a></li>
+                    <li class="mb-2"><a th:href="@{/activites}" class="text-white-50 text-decoration-none"><i class="bi bi-chevron-right me-1"></i>Activités</a></li>
+                    <li class="mb-2"><a th:href="@{/inscriptions}" class="text-white-50 text-decoration-none"><i class="bi bi-chevron-right me-1"></i>Inscriptions</a></li>
+                    <li class="mb-2"><a th:href="@{/enfants}" class="text-white-50 text-decoration-none"><i class="bi bi-chevron-right me-1"></i>Enfants</a></li>
+                </ul>
+            </div>
+            <div class="col-lg-2 col-md-4">
+                <h6 class="fw-bold mb-3" style="color: #F5C518;">Gestion</h6>
+                <ul class="list-unstyled">
+                    <li class="mb-2"><a th:href="@{/incidents}" class="text-white-50 text-decoration-none"><i class="bi bi-chevron-right me-1"></i>Incidents</a></li>
+                    <li class="mb-2"><a th:href="@{/animateurs}" class="text-white-50 text-decoration-none"><i class="bi bi-chevron-right me-1"></i>Animateurs</a></li>
+                    <li class="mb-2"><a th:href="@{/parents}" class="text-white-50 text-decoration-none"><i class="bi bi-chevron-right me-1"></i>Parents</a></li>
+                    <li class="mb-2"><a th:href="@{/admin}" class="text-white-50 text-decoration-none"><i class="bi bi-chevron-right me-1"></i>Administration</a></li>
+                </ul>
+            </div>
+            <div class="col-lg-4 col-md-4">
+                <h6 class="fw-bold mb-3" style="color: #F5C518;">Contact</h6>
+                <ul class="list-unstyled">
+                    <li class="text-white-50 mb-2"><i class="bi bi-geo-alt me-2" style="color: #F5C518;"></i>Montréal, QC, Canada</li>
+                    <li class="text-white-50 mb-2"><i class="bi bi-telephone me-2" style="color: #F5C518;"></i>(514) 000-0000</li>
+                    <li class="text-white-50 mb-2"><i class="bi bi-envelope me-2" style="color: #F5C518;"></i>info@manara.ca</li>
+                </ul>
+            </div>
+        </div>
+        <hr class="border-secondary mt-4">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-center">
+            <small class="text-white-50">&copy; 2026 Association Manara. Tous droits réservés.</small>
+            <small class="text-white-50 mt-2 mt-md-0">Fait avec <i class="bi bi-heart-fill" style="color: #F5C518;"></i> à Montréal</small>
+        </div>
+    </div>
+</footer>

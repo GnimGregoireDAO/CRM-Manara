@@ -1,0 +1,14 @@
+# Ignore les fichiers inutiles pour l'image Docker
+.git
+.gitignore
+.gitattributes
+.idea
+*.md
+target/
+!target/*.jar
+src/test/
+.mvn/
+mvnw
+mvnw.cmd
+docker-compose.yml
+.env

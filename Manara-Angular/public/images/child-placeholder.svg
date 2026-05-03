@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200" role="img" aria-label="Placeholder image">
+  <rect width="200" height="200" fill="#f2f4f8"/>
+  <circle cx="100" cy="80" r="38" fill="#1b3a5c"/>
+  <rect x="40" y="125" width="120" height="50" rx="25" fill="#f5c518"/>
+  <text x="100" y="158" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" fill="#1b3a5c">ENFANT</text>
+</svg>

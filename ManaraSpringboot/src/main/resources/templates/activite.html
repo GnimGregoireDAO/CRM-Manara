@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" class="fst-italic text-decoration-none text-start" data-bs-theme="light" lang="fr">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
+    <title>Activités - CRM Manara</title>
+    <link th:href="@{/assets/bootstrap/css/bootstrap.min.css}" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Aclonica&amp;display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Alex+Brush&amp;display=swap">
+    <link th:href="@{/assets/css/bss-overrides.css}" rel="stylesheet">
+    <link th:href="@{/assets/css/aos.min.css}" rel="stylesheet">
+    <link th:href="@{/assets/css/animate.min.css}" rel="stylesheet">
+    <link th:href="@{/assets/css/Contact-Details-icons.css}" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link th:href="@{/assets/css/gradient-navbar-styles.css}" rel="stylesheet">
+    <link th:href="@{/assets/css/gradient-navbar.css}" rel="stylesheet">
+</head>
+
+<body style="background: #FAFAF8;font-family: Aclonica, sans-serif;transition: ease-in;">
+    <div class="container py-4 py-xl-5" data-aos="zoom-out-up">
+        <!-- Navigation Bar -->
+        <nav class="navbar navbar-expand-lg shadow-sm" style="background-color:#1B3A5C;">
+            <div class="container-fluid">
+                <a class="navbar-brand fw-bold d-flex align-items-center text-white" th:href="@{/}">
+                    <img th:src="@{/images/logoManara.jpg}" alt="Manara" class="rounded me-2" width="30"> CRM Manara
+                </a>
+                <button class="navbar-toggler border-0" data-bs-toggle="collapse" data-bs-target="#topNavbar-2" type="button">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="topNavbar-2">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                        <li class="nav-item">
+                            <a class="nav-link text-white" th:href="@{/}">
+                                <svg class="bi bi-house me-1" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" fill="currentColor" viewBox="0 0 16 16">
+                                    <path d="M8.707 1.5a1 1 0 0 0-1.414 0L.646 8.146a.5.5 0 0 0 .708.708L2 8.207V13.5A1.5 1.5 0 0 0 3.5 15h9a1.5 1.5 0 0 0 1.5-1.5V8.207l.646.647a.5.5 0 0 0 .708-.708L13 5.793V2.5a.5.5 0 0 0-.5-.5h-1a.5.5 0 0 0-.5.5v1.293zM13 7.207V13.5a.5.5 0 0 1-.5.5h-9a.5.5 0 0 1-.5-.5V7.207l5-5z"></path>
+                                </svg>Accueil
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-white" th:href="@{/animateurs}">
+                                <svg class="bi bi-person-badge me-1" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" fill="currentColor" viewBox="0 0 16 16">
+                                    <path d="M6.5 2a.5.5 0 0 0 0 1h3a.5.5 0 0 0 0-1zM11 8a3 3 0 1 1-6 0 3 3 0 0 1 6 0"></path>
+                                    <path d="M4.5 0A2.5 2.5 0 0 0 2 2.5V14a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V2.5A2.5 2.5 0 0 0 11.5 0zM3 2.5A1.5 1.5 0 0 1 4.5 1h7A1.5 1.5 0 0 1 13 2.5v10.795a4.2 4.2 0 0 0-.776-.492C11.392 12.387 10.063 12 8 12s-3.392.387-4.224.803a4.2 4.2 0 0 0-.776.492z"></path>
+                                </svg>Animateurs
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-white" th:href="@{/parents}">
+                                <svg class="bi bi-people me-1" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" fill="currentColor" viewBox="0 0 16 16">
+                                    <path d="M15 14s1 0 1-1-1-4-5-4-5 3-5 4 1 1 1 1zm-7.978-1A.261.261 0 0 1 7 12.996c.001-.264.167-1.03.76-1.72C8.312 10.629 9.282 10 11 10c1.717 0 2.687.63 3.24 1.276.593.69.758 1.457.76 1.72l-.008.002a.274.274 0 0 1-.014.002H7.022ZM11 7a2 2 0 1 0 0-4 2 2 0 0 0 0 4m3-2a3 3 0 1 1-6 0 3 3 0 0 1 6 0M6.936 9.28a5.88 5.88 0 0 0-1.23-.247A7.35 7.35 0 0 0 5 9c-4 0-5 3-5 4 0 .667.333 1 1 1h4.216A2.238 2.238 0 0 1 5 13c0-1.01.377-2.042 1.09-2.904.243-.294.526-.569.846-.816M4.92 10A5.493 5.493 0 0 0 4 13H1c0-.26.164-1.03.76-1.724.545-.636 1.492-1.256 3.16-1.275ZM1.5 5.5a3 3 0 1 1 6 0 3 3 0 0 1-6 0m3-2a2 2 0 1 0 0 4 2 2 0 0 0 0-4"></path>
+                                </svg>Parents
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-white" th:href="@{/enfants}">
+                                <svg class="bi bi-person-hearts me-1" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" fill="currentColor" viewBox="0 0 16 16">
+                                    <path fill-rule="evenodd" d="M11.5 1.246c.832-.855 2.913.642 0 2.566-2.913-1.924-.832-3.421 0-2.566M9 5a3 3 0 1 1-6 0 3 3 0 0 1 6 0m-9 8c0 1 1 1 1 1h10s1 0 1-1-1-4-6-4-6 3-6 4m13.5-8.09c1.387-1.425 4.855 1.07 0 4.277-4.854-3.207-1.387-5.702 0-4.276ZM15 2.165c.555-.57 1.942.428 0 1.711-1.942-1.283-.555-2.281 0-1.71Z"></path>
+                                </svg>Enfants
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-white" th:href="@{/admin}">
+                                <svg class="bi bi-gear me-1" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" fill="currentColor" viewBox="0 0 16 16">
+                                    <path d="M8 4.754a3.246 3.246 0 1 0 0 6.492 3.246 3.246 0 0 0 0-6.492zM5.754 8a2.246 2.246 0 1 1 4.492 0 2.246 2.246 0 0 1-4.492 0z"></path>
+                                    <path d="M9.796 1.343c-.527-1.79-3.065-1.79-3.592 0l-.094.319a.873.873 0 0 1-1.255.52l-.292-.16c-1.64-.892-3.433.902-2.54 2.541l.159.292a.873.873 0 0 1-.52 1.255l-.319.094c-1.79.527-1.79 3.065 0 3.592l.319.094a.873.873 0 0 1 .52 1.255l-.16.292c-.892 1.64.901 3.434 2.541 2.54l.292-.159a.873.873 0 0 1 1.255.52l.094.319c.527 1.79 3.065 1.79 3.592 0l.094-.319a.873.873 0 0 1 1.255-.52l.292.16c1.64.893 3.434-.902 2.54-2.541l-.159-.292a.873.873 0 0 1 .52-1.255l.319-.094c1.79-.527 1.79-3.065 0-3.592l-.319-.094a.873.873 0 0 1-.52-1.255l.16-.292c.893-1.64-.902-3.433-2.541-2.54l-.292.159a.873.873 0 0 1-1.255-.52l-.094-.319zm-2.633.283c.246-.835 1.428-.835 1.674 0l.094.319a1.873 1.873 0 0 0 2.693 1.115l.291-.16c.764-.415 1.6.42 1.184 1.185l-.159.292a1.873 1.873 0 0 0 1.116 2.692l.318.094c.835.246.835 1.428 0 1.674l-.319.094a1.873 1.873 0 0 0-1.115 2.693l.16.291c.415.764-.42 1.6-1.185 1.184l-.291-.159a1.873 1.873 0 0 0-2.693 1.116l-.094.318c-.246.835-1.428.835-1.674 0l-.094-.319a1.873 1.873 0 0 0-2.692-1.115l-.292.16c-.764.415-1.6-.42-1.184-1.185l.159-.291A1.873 1.873 0 0 0 1.945 8.93l-.319-.094c-.835-.246-.835-1.428 0-1.674l.319-.094A1.873 1.873 0 0 0 3.06 4.377l-.16-.292c-.415-.764.42-1.6 1.185-1.184l.292.159a1.873 1.873 0 0 0 2.692-1.115l.094-.319z"></path>
+                                </svg>Administrateurs
+                            </a>
+                        </li>
+                    </ul>
+                    <div class="d-flex align-items-center gap-2 ms-auto">
+                        <a th:href="@{/inscription}" class="btn btn-outline-light btn-sm fw-semibold" role="button">
+                            <svg class="bi bi-person-plus me-1" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" fill="currentColor" viewBox="0 0 16 16">
+                                <path d="M6 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6m2-3a2 2 0 1 1-4 0 2 2 0 0 1 4 0m4 8c0 1-1 1-1 1H1s-1 0-1-1 1-4 6-4 6 3 6 4m-1-.004c-.001-.246-.154-.986-.832-1.664C9.516 10.68 8.289 10 6 10c-2.29 0-3.516.68-4.168 1.332-.678.678-.83 1.418-.832 1.664z"></path>
+                                <path fill-rule="evenodd" d="M13.5 5a.5.5 0 0 1 .5.5V7h1.5a.5.5 0 0 1 0 1H14v1.5a.5.5 0 0 1-1 0V8h-1.5a.5.5 0 0 1 0-1H13V5.5a.5.5 0 0 1 .5-.5"></path>
+                            </svg>Inscription
+                        </a>
+                        <a th:href="@{/connexion}" class="btn btn-sm fw-semibold" role="button" style="background-color:#F5C518;color:#1B3A5C;">
+                            <svg class="bi bi-box-arrow-in-right me-1" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" fill="currentColor" viewBox="0 0 16 16">
+                                <path fill-rule="evenodd" d="M6 3.5a.5.5 0 0 1 .5-.5h8a.5.5 0 0 1 .5.5v9a.5.5 0 0 1-.5.5h-8a.5.5 0 0 1-.5-.5v-2a.5.5 0 0 0-1 0v2A1.5 1.5 0 0 0 6.5 14h8a1.5 1.5 0 0 0 1.5-1.5v-9A1.5 1.5 0 0 0 14.5 2h-8A1.5 1.5 0 0 0 5 3.5v2a.5.5 0 0 0 1 0z"></path>
+                                <path fill-rule="evenodd" d="M11.854 8.354a.5.5 0 0 0 0-.708l-3-3a.5.5 0 1 0-.708.708L10.293 7.5H1.5a.5.5 0 0 0 0 1h8.793l-2.147 2.146a.5.5 0 0 0 .708.708l3-3z"></path>
+                            </svg>Connexion
+                        </a>
+                        <a th:href="@{/logout}" class="btn btn-outline-light btn-sm" role="button">
+                            <svg class="bi bi-box-arrow-right me-1" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" fill="currentColor" viewBox="0 0 16 16">
+                                <path fill-rule="evenodd" d="M10 12.5a.5.5 0 0 1-.5.5h-8a.5.5 0 0 1-.5-.5v-9a.5.5 0 0 1 .5-.5h8a.5.5 0 0 1 .5.5v2a.5.5 0 0 0 1 0v-2A1.5 1.5 0 0 0 9.5 2h-8A1.5 1.5 0 0 0 0 3.5v9A1.5 1.5 0 0 0 1.5 14h8a1.5 1.5 0 0 0 1.5-1.5v-2a.5.5 0 0 0-1 0z"></path>
+                                <path fill-rule="evenodd" d="M15.854 8.354a.5.5 0 0 0 0-.708l-3-3a.5.5 0 0 0-.708.708L14.293 7.5H5.5a.5.5 0 0 0 0 1h8.793l-2.147 2.146a.5.5 0 0 0 .708.708l3-3z"></path>
+                            </svg>Déconnexion
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Page Title -->
+        <div class="row mb-5">
+            <div class="col-md-8 col-xl-6 text-center mx-auto" data-bss-hover-animate="bounce">
+                <h2 class="fw-bold mb-3" style="color:#1B3A5C;">Activités</h2>
+                <p class="text-muted">
+                    Cette page est dédiée aux activités. Elle offre une vue d'ensemble structurée, moderne et intuitive 
+                    de toutes les activités proposées par l'Association Manara. Conçue pour répondre aux besoins des parents, 
+                    animateurs, administrateurs et membres de l'équipe, elle permet de consulter rapidement les informations 
+                    essentielles et d'accéder aux actions clés en un seul endroit.
+                </p>
+            </div>
+        </div>
+
+        <!-- Activities Grid -->
+        <div class="row gy-4 row-cols-1 row-cols-md-2 mb-5" data-bss-hover-animate="pulse">
+            <div class="col">
+                <div class="d-flex flex-column flex-lg-row" style="background: #F3F1ED; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                    <div class="w-100">
+                        <img th:src="@{/assets/img/happy-family-standing-together.png}" class="img-fluid object-fit-cover rounded-start d-block w-100" style="height: 200px; object-fit: cover;" alt="Activités Familiales">
+                    </div>
+                    <div class="px-lg-4 py-4 py-lg-0">
+                        <h4 class="fw-bold mb-2" style="color:#1B3A5C;">🎨 Activités Familiales</h4>
+                        <p class="text-muted mb-3">
+                            Rejoignez-nous pour des activités éducatives et ludiques conçues pour les familles. 
+                            Créez des souvenirs inoubliables ensemble.
+                        </p>
+                        <a th:href="@{/activites/detail}" class="btn btn-sm" style="background-color:#F5C518;color:#1B3A5C;font-weight:600;">En savoir plus</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="d-flex flex-column flex-lg-row" style="background: #F3F1ED; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                    <div class="w-100">
+                        <img th:src="@{/assets/img/taxi-children-playing-hide-and-seek.png}" class="img-fluid object-fit-cover rounded-start d-block w-100" style="height: 200px; object-fit: cover;" alt="Activités Sportives">
+                    </div>
+                    <div class="px-lg-4 py-4 py-lg-0">
+                        <h4 class="fw-bold mb-2" style="color:#1B3A5C;">⚽ Activités Sportives</h4>
+                        <p class="text-muted mb-3">
+                            Développez la confiance et l'esprit d'équipe à travers des sports variés. 
+                            Football, badminton, danse et bien plus.
+                        </p>
+                        <a th:href="@{/activites/detail}" class="btn btn-sm" style="background-color:#F5C518;color:#1B3A5C;font-weight:600;">En savoir plus</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="d-flex flex-column flex-lg-row" style="background: #F3F1ED; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                    <div class="w-100" style="background-color: #1B3A5C; height: 200px;">
+                        <div class="d-flex align-items-center justify-content-center h-100">
+                            <svg class="bi bi-book" xmlns="http://www.w3.org/2000/svg" width="3em" height="3em" fill="#F5C518" viewBox="0 0 16 16"><path d="M1 2.5A1.5 1.5 0 0 1 2.5 1h3A1.5 1.5 0 0 1 7 2.5v3A1.5 1.5 0 0 1 5.5 7h-3A1.5 1.5 0 0 1 1 5.5v-3zM2.5 2a.5.5 0 0 0-.5.5v3a.5.5 0 0 0 .5.5h3a.5.5 0 0 0 .5-.5v-3a.5.5 0 0 0-.5-.5h-3zm6.5.5A1.5 1.5 0 0 1 10.5 1h3A1.5 1.5 0 0 1 15 2.5v3A1.5 1.5 0 0 1 13.5 7h-3A1.5 1.5 0 0 1 9 5.5v-3zm1.5-.5a.5.5 0 0 0-.5.5v3a.5.5 0 0 0 .5.5h3a.5.5 0 0 0 .5-.5v-3a.5.5 0 0 0-.5-.5h-3zM1 12.5A1.5 1.5 0 0 1 2.5 11h3A1.5 1.5 0 0 1 7 12.5v3A1.5 1.5 0 0 1 5.5 17h-3A1.5 1.5 0 0 1 1 15.5v-3zm1.5-.5a.5.5 0 0 0-.5.5v3a.5.5 0 0 0 .5.5h3a.5.5 0 0 0 .5-.5v-3a.5.5 0 0 0-.5-.5h-3zm6.5.5A1.5 1.5 0 0 1 10.5 11h3a1.5 1.5 0 0 1 1.5 1.5v3a1.5 1.5 0 0 1-1.5 1.5h-3a1.5 1.5 0 0 1-1.5-1.5v-3z"></path></svg>
+                        </div>
+                    </div>
+                    <div class="px-lg-4 py-4 py-lg-0">
+                        <h4 class="fw-bold mb-2" style="color:#1B3A5C;">📚 Activités Éducatives</h4>
+                        <p class="text-muted mb-3">
+                            Ateliers de sciences, mathématiques amusantes et exploration créative. 
+                            Apprendre en s'amusant!
+                        </p>
+                        <a th:href="@{/activites/detail}" class="btn btn-sm" style="background-color:#F5C518;color:#1B3A5C;font-weight:600;">En savoir plus</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="d-flex flex-column flex-lg-row" style="background: #F3F1ED; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                    <div class="w-100" style="background-color: #F5C518; height: 200px;">
+                        <div class="d-flex align-items-center justify-content-center h-100">
+                            <svg class="bi bi-palette" xmlns="http://www.w3.org/2000/svg" width="3em" height="3em" fill="#1B3A5C" viewBox="0 0 16 16"><path d="M6.002 1a1 1 0 1 1 0 2 1 1 0 0 1 0-2zm3 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2zM9 3a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm3 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2zm2 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2zM12 16c1.657 0 3-1.343 3-3v-5.5H1V13c0 1.657 1.343 3 3 3h8zM.5 7a.5.5 0 0 0 0 1h15a.5.5 0 0 0 0-1H.5z"></path></svg>
+                        </div>
+                    </div>
+                    <div class="px-lg-4 py-4 py-lg-0">
+                        <h4 class="fw-bold mb-2" style="color:#1B3A5C;">🎭 Activités Créatives</h4>
+                        <p class="text-muted mb-3">
+                            Arts plastiques, théâtre, musique et danse. Exprimez votre créativité 
+                            sans limites!
+                        </p>
+                        <a th:href="@{/activites/detail}" class="btn btn-sm" style="background-color:#F5C518;color:#1B3A5C;font-weight:600;">En savoir plus</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Call-to-Action Section -->
+        <section class="position-relative py-4 py-xl-5">
+            <section class="py-4 py-xl-5">
+                <div class="container">
+                    <div class="border rounded border-0 overflow-hidden" style="background-color: #1B3A5C;">
+                        <div class="row g-0">
+                            <div class="col-md-6">
+                                <div class="text-white p-4 p-md-5">
+                                    <h2 class="fw-bold text-white mb-3">Qu'attendez-vous?</h2>
+                                    <p class="mb-4">Rejoignez l'aventure Manara! Des activités pour grandir, s'épanouir et partager. 
+                                    Créez votre compte dès maintenant et inscrivez vos enfants à nos merveilleuses activités.</p>
+                                    <div class="my-3">
+                                        <a th:href="@{/inscription}" class="btn btn-lg me-2" style="background-color: #F5C518; color: #1B3A5C; font-weight: 600;" role="button">Créer un compte</a>
+                                        <a th:href="@{/connexion}" class="btn btn-lg" style="background-color: white; color: #1B3A5C; font-weight: 600;" role="button">Se connecter</a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 order-first order-md-last" style="min-height: 250px;">
+                                <img th:src="@{/assets/img/waving-from-window-friendly-welcome-and-hospitality.png}" class="object-fit-cover w-100 h-100" style="object-fit: cover;" alt="Bienvenue">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            
+        </section>
+
+         </section>
+            <div class="container position-relative">
+               <!-- Contact Section -->
+            <div class="container position-relative">
+                <div class="row mb-5" style="background: #f3f1ed;">
+                    <div class="col-md-8 col-xl-6 text-center mx-auto" style="padding: 2rem;">
+                        <h2 class="fw-bold mb-3" style="color:#1B3A5C;">Nous contacter</h2>
+                        <p class="text-muted">
+                            Une question, une suggestion, un besoin d'aide?<br>
+                            Notre équipe est là pour vous accompagner dans l'inscription de vos enfants 
+                            et la découverte des activités Manara.
+                        </p>
+                    </div>
+                </div>
+            </div>
+                <div class="row d-flex justify-content-center">
+                    <div class="col-md-6 col-lg-4 col-xl-4">
+                        <div class="d-flex h-100 flex-column justify-content-center align-items-start">
+                            <div class="d-flex align-items-center p-3">
+                                <div class="d-flex flex-shrink-0 justify-content-center align-items-center d-inline-block" style="width: 50px; height: 50px; background-color: #F5C518; border-radius: 50%;"><svg class="bi bi-telephone" xmlns="http://www.w3.org/2000/svg" width="1.5em" height="1.5em" fill="#1B3A5C" viewBox="0 0 16 16">
+                                        <path d="M3.654 1.328a.678.678 0 0 0-1.015-.063L1.605 2.3c-.483.484-.661 1.169-.45 1.77a17.568 17.568 0 0 0 4.168 6.608 17.569 17.569 0 0 0 6.608 4.168c.601.211 1.286.033 1.77-.45l1.034-1.034a.678.678 0 0 0-.063-1.015l-2.307-1.794a.678.678 0 0 0-.58-.122l-2.19.547a1.745 1.745 0 0 1-1.657-.459L5.482 8.062a1.745 1.745 0 0 1-.46-1.657l.548-2.19a.678.678 0 0 0-.122-.58L3.654 1.328zM1.884.511a1.745 1.745 0 0 1 2.612.163L6.29 2.98c.329.423.445.974.315 1.494l-.547 2.19a.678.678 0 0 0 .178.643l2.457 2.457a.678.678 0 0 0 .644.178l2.189-.547a1.745 1.745 0 0 1 1.494.315l2.306 1.794c.829.645.905 1.87.163 2.611l-1.034 1.034c-.74.74-1.846 1.065-2.877.702a18.634 18.634 0 0 1-7.01-4.42 18.634 18.634 0 0 1-4.42-7.009c-.362-1.03-.037-2.137.703-2.877L1.885.511z"></path>
+                                    </svg></div>
+                                <div class="px-2">
+                                    <h6 class="mb-0" style="color: #1B3A5C;">Téléphone</h6>
+                                    <p class="mb-0" style="color: #666;">(514) 555-0123</p>
+                                </div>
+                            </div>
+                            <div class="d-flex align-items-center p-3">
+                                <div class="d-flex flex-shrink-0 justify-content-center align-items-center d-inline-block" style="width: 50px; height: 50px; background-color: #F5C518; border-radius: 50%;"><svg class="bi bi-envelope" xmlns="http://www.w3.org/2000/svg" width="1.5em" height="1.5em" fill="#1B3A5C" viewBox="0 0 16 16">
+                                        <path d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2zm2-1a1 1 0 0 0-1 1v.217l7 4.2 7-4.2V4a1 1 0 0 0-1-1zm13 2.383-4.708 2.825L15 11.105zm-.034 6.876-5.64-3.471L8 9.583l-1.326-.795-5.64 3.47A1 1 0 0 0 2 13h12a1 1 0 0 0 .966-.741M1 11.105l4.708-2.897L1 5.383z"></path>
+                                    </svg></div>
+                                <div class="px-2">
+                                    <h6 class="mb-0" style="color: #1B3A5C;">Email</h6>
+                                    <p class="mb-0" style="color: #666;">activites@manara.ca</p>
+                                </div>
+                            </div>
+                            <div class="d-flex align-items-center p-3">
+                                <div class="d-flex flex-shrink-0 justify-content-center align-items-center d-inline-block" style="width: 50px; height: 50px; background-color: #F5C518; border-radius: 50%;"><svg class="bi bi-pin" xmlns="http://www.w3.org/2000/svg" width="1.5em" height="1.5em" fill="#1B3A5C" viewBox="0 0 16 16">
+                                        <path d="M4.146.146A.5.5 0 0 1 4.5 0h7a.5.5 0 0 1 .5.5c0 .68-.342 1.174-.646 1.479-.126.125-.25.224-.354.298v4.431l.078.048c.203.127.476.314.751.555C12.36 7.775 13 8.527 13 9.5a.5.5 0 0 1-.5.5h-4v4.5c0 .276-.224 1.5-.5 1.5s-.5-1.224-.5-1.5V10h-4a.5.5 0 0 1-.5-.5c0-.973.64-1.725 1.17-2.189A5.921 5.921 0 0 1 5 6.708V2.277a2.77 2.77 0 0 1-.354-.298C4.342 1.674 4 1.179 4 .5a.5.5 0 0 1 .146-.354zm1.58 1.408-.002-.001.002.001m-.002-.001.002.001A.5.5 0 0 1 6 2v5a.5.5 0 0 1-.276.447h-.002l-.012.007-.054.03a4.922 4.922 0 0 0-.827.58c-.318.278-.585.596-.725.936h7.792c-.14-.34-.407-.658-.725-.936a4.915 4.915 0 0 0-.881-.61l-.012-.006h-.002A.5.5 0 0 1 10 7V2a.5.5 0 0 1 .295-.458 1.775 1.775 0 0 0 .351-.271c.08-.08.155-.17.214-.271H5.14c.06.1.133.191.214.271a1.78 1.78 0 0 0 .37.282"></path>
+                                    </svg></div>
+                                <div class="px-2">
+                                    <h6 class="mb-0" style="color: #1B3A5C;">Adresse</h6>
+                                    <p class="mb-0" style="color: #666;">Montréal, QC</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-5 col-xl-4">
+                        <div>
+                            <form class="p-3 p-xl-4" method="post">
+                                <div class="mb-3"><input class="form-control" type="text" id="name-1" name="name" placeholder="Nom"></div>
+                                <div class="mb-3"><input class="form-control" type="email" id="email-1" name="email" placeholder="Email"></div>
+                                <div class="mb-3"><textarea class="form-control" id="message-1" name="message" rows="6" placeholder="Votre message"></textarea></div>
+                                <div><button class="w-100 d-block" type="submit" style="background-color: #1B3A5C; color: white; border: none; padding: 0.5rem; border-radius: 4px; font-weight: 600;">Envoyer</button></div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script th:src="@{/assets/js/aos.min.js}"></script>
+    <script th:src="@{/assets/js/bs-init.js}"></script>
+</body>
+
+</html>

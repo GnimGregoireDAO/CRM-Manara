@@ -1,0 +1,65 @@
+<div style="background-color: #FAFAF8; padding-top:5px; padding-bottom:5px;">
+    <main class="container my-5">
+      <div class="row justify-content-center">
+        <div class="col-md-7">
+            @if(message) {
+                <div class="alert alert-success text-center">
+            
+                </div>
+            }
+          
+          <div class="card shadow-sm">
+            <div class="card-body p-4">
+              <h2 class="h4 mb-3 text-center" style="color: #1B3A5C;">
+                Votre Profil
+              </h2>
+              <div>
+                <div class="mb-3">
+                  <label class="form-label">Courriel</label>
+                  <input class="form-control" readonly="readonly" disabled="disabled" value="{{utilisateur?.courriel}}">
+                </div>
+                <div class="mb-3">
+                  <label class="form-label">Nom</label>
+                  <input class="form-control" readonly="readonly" disabled="disabled" value="{{utilisateur?.nom}}">
+                </div>
+                <div class="mb-3">
+                  <label class="form-label">Prénom</label>
+                  <input class="form-control" readonly="readonly" disabled="disabled" value="{{utilisateur?.prenom}}">
+                </div>
+                <div class="mb-3">
+                  <label class="form-label">Compte vérifié?</label>
+                  <input class="form-control" readonly="readonly" disabled="disabled" [value]="utilisateur?.compte_verifie === true ? 'Oui' : 'Non'">
+                </div>
+                <div class="mb-3">
+                  <label class="form-label">Date de création</label>
+                  <input class="form-control" readonly="readonly" disabled="disabled"  value="{{utilisateur?.date_de_creation | date:'yyyy-MM-dd /// HH:mm:ss'}}">
+                </div>
+                <div class="mb-3">
+                  <label class="form-label">Date de modification</label>
+                  <input class="form-control" readonly="readonly" disabled="disabled"  value="{{utilisateur?.date_de_modification | date:'yyyy-MM-dd /// HH:mm:ss'}}">
+                </div>
+                </div>
+                <div class="mb-3">
+                  <label class="form-label">Role</label>
+                  <input class="form-control" readonly="readonly" disabled="disabled" value="{{utilisateur?.role | titlecase}}">
+                </div>
+                <a routerLink="/profil/modif/noms" routerLinkActive="active"
+                                ariaCurrentWhenActive="page"
+                   class="btn w-100 fw-semibold mb-3"
+                   style="background-color: #F5C518; color: #1B3A5C;">
+                  Changer vos noms
+                </a>
+                <a routerLink="/profil/modif/mot_de_passe" routerLinkActive="active"
+                                ariaCurrentWhenActive="page"
+                   class="btn w-100 fw-semibold"
+                   style="background-color: #F5C518; color: #1B3A5C;">
+                  Changer votre mot de passe
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+    </main>
+  </div>
+
+

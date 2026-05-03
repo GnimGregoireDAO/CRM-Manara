@@ -1,0 +1,14 @@
+/* Gradient Navbar Styles */
+
+.navbar-gradient {
+  background: linear-gradient(135deg, #1B3A5C 0%, #162d47 100%);
+}
+
+.navbar {
+  transition: all 0.3s ease;
+}
+
+.navbar.scrolled {
+  box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+  padding: 0.5rem 0;
+}

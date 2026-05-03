@@ -1,0 +1,225 @@
+/* Manara Bootstrap Studio Overrides */
+
+:root {
+  --manara-navy: #1B3A5C;
+  --manara-yellow: #F5C518;
+  --manara-light-bg: #FAFAF8;
+  --manara-off-white: #F3F1ED;
+  --manara-light-blue: #F0F2F5;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--manara-light-bg);
+  font-family: Aclonica, sans-serif;
+  transition: ease-in;
+}
+
+/* Navbar Styling */
+.navbar {
+  background-color: var(--manara-navy) !important;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.navbar-brand {
+  font-weight: 700;
+  color: white !important;
+}
+
+.navbar-brand img {
+  border-radius: 4px;
+  margin-right: 0.5rem;
+  height: 30px;
+  width: 30px;
+}
+
+.navbar .nav-link {
+  color: white !important;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.navbar .nav-link svg {
+  width: 1em;
+  height: 1em;
+  fill: currentColor;
+}
+
+.navbar .btn-outline-light {
+  border-color: rgba(255,255,255,0.5);
+  color: white;
+}
+
+.navbar .btn-outline-light:hover {
+  background-color: rgba(255,255,255,0.1);
+}
+
+.navbar .btn-sm {
+  background-color: var(--manara-yellow);
+  color: var(--manara-navy);
+  font-weight: 600;
+}
+
+.navbar .btn-sm:hover {
+  background-color: #E0B410;
+  color: var(--manara-navy);
+}
+
+/* Header Section */
+header {
+  background-color: var(--manara-navy);
+  color: white;
+}
+
+header h1 {
+  font-weight: 700;
+}
+
+header .lead {
+  font-size: 1.2rem;
+  opacity: 0.95;
+}
+
+/* Primary Color Overrides */
+.btn-primary,
+.bg-primary {
+  background-color: var(--manara-navy) !important;
+  border-color: var(--manara-navy) !important;
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+  background-color: #162d47 !important;
+  border-color: #162d47 !important;
+}
+
+.text-primary {
+  color: var(--manara-navy) !important;
+}
+
+/* Secondary Color (Yellow Accent) */
+.btn-warning,
+.bg-warning {
+  background-color: var(--manara-yellow) !important;
+  border-color: var(--manara-yellow) !important;
+  color: var(--manara-navy) !important;
+}
+
+.text-warning {
+  color: var(--manara-yellow) !important;
+}
+
+/* Section Backgrounds */
+.bg-light-manara {
+  background-color: var(--manara-off-white) !important;
+}
+
+.bg-very-light-manara {
+  background-color: var(--manara-light-blue) !important;
+}
+
+/* Hero Image */
+.hero-image {
+  height: 500px;
+  background-position: center;
+  background-size: cover;
+  border-radius: 8px;
+}
+
+/* Feature Section */
+.feature-title {
+  color: var(--manara-yellow);
+  font-size: 1.5rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.feature-heading {
+  color: var(--manara-navy);
+  font-weight: 700;
+}
+
+.feature-list {
+  gap: 1rem;
+}
+
+.feature-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.feature-item svg {
+  width: 2rem;
+  height: 2rem;
+  color: var(--manara-navy);
+  flex-shrink: 0;
+}
+
+/* Buttons */
+.btn-lg {
+  padding: 0.75rem 2rem;
+  font-weight: 600;
+}
+
+.btn-lg.btn-primary {
+  background-color: var(--manara-navy);
+  color: white;
+}
+
+/* Card Styles */
+.card {
+  border: none;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  border-radius: 8px;
+}
+
+.card-header {
+  background-color: var(--manara-navy);
+  color: white;
+  border-radius: 8px 8px 0 0 !important;
+}
+
+/* Icons */
+.bs-icon {
+  display: inline-flex;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  background: var(--manara-light-blue);
+  align-items: center;
+  justify-content: center;
+}
+
+.bs-icon.bs-icon-primary {
+  background-color: var(--manara-navy);
+  color: white;
+}
+
+/* Responsive Text */
+@media (max-width: 768px) {
+  header h1.display-4 {
+    font-size: 2rem;
+  }
+  
+  .feature-title {
+    font-size: 1.2rem;
+  }
+  
+  .hero-image {
+    height: 300px;
+  }
+}
+
+/* Animation Support */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,17 @@
+:root, [data-bs-theme=light] {
+  --bs-body-color: #000000;
+  --bs-body-color-rgb: 0,0,0;
+  --bs-body-bg: #F8F9FA;
+  --bs-body-bg-rgb: 248,249,250;
+  --bs-secondary-color: rgba(0,0,0,0.75);
+  --bs-secondary-color-rgb: 0,0,0,0.75;
+  --bs-tertiary-color: rgba(0,0,0,0.5);
+  --bs-tertiary-color-rgb: 0,0,0,0.5;
+  --bs-body-font-family: Aclonica, sans-serif;
+}
+
+[data-bs-theme=dark] {
+  --bs-body-bg: #000000;
+  --bs-body-bg-rgb: 0,0,0;
+}
+
